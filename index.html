@@ -252,7 +252,8 @@ section{padding:110px 0;position:relative}
 .pv-frame img{width:100%;height:auto;transition:opacity .35s,transform .35s}
 .pv-frame img.out{opacity:0;transform:translateY(16px)}
 .pv-frame .zoom{position:absolute;top:12px;inset-inline-start:12px;background:rgba(5,7,13,.75);border:1px solid var(--gb);color:var(--gold2);font-size:12px;font-weight:700;padding:5px 12px;border-radius:30px;pointer-events:none}
-.pv-note{color:var(--mut);font-size:13px;margin-top:14px;text-align:center}
+.exb{position:absolute;bottom:12px;inset-inline-end:12px;z-index:2;background:linear-gradient(135deg,var(--gold3),var(--gold2));color:#0a0d16;font-weight:900;font-size:12px;padding:5px 14px;border-radius:30px;letter-spacing:1px;pointer-events:none}
+.pv-note{color:var(--gold2);font-size:14px;font-weight:700;margin-top:14px;text-align:center}
 #lb{position:fixed;inset:0;background:rgba(3,5,10,.94);z-index:500;display:none;overflow:auto;padding:30px 4vw}
 #lb.show{display:block}
 #lb img{max-width:1000px;width:100%;margin:auto;border-radius:12px}
@@ -412,7 +413,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
       <a href="#expertise" data-en="Expertise">الخبرة</a>
       <a href="#packages" data-en="Packages">الباقات</a>
       <a href="#checkins" data-en="Follow-up">المتابعة</a>
-      <a href="#program" data-en="Program">البرنامج</a>
+      <a href="#program" data-en="Program examples">أمثلة البرنامج</a>
       <a href="#results" data-en="Transformations">التحولات</a>
       <a href="#faq" data-en="FAQ">أسئلة</a>
     </div>
@@ -436,7 +437,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
       <div class="cta-row rv d3">
         <a href="#packages" class="btn btn-gold" data-en="See the packages →">شوف الباقات ←</a>
         <a href="#results" class="btn btn-ghost" data-en="See transformations">شوف التحولات</a>
-        <a href="#program" class="btn btn-ghost" data-en="See the program">شوف البرنامج</a>
+        <a href="#program" class="btn btn-ghost" data-en="Program examples">أمثلة من البرنامج</a>
       </div>
     </div>
     <div class="hero-photo rv">
@@ -544,7 +545,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 <!-- PACKAGES -->
 <section id="packages">
   <div class="wrap">
-    <div class="sec-head rv"><div class="k">COACHING PACKAGES</div><h2 data-en="Choose the package that fits you">اختار الباقة اللي تناسبك</h2><p data-en="Every plan starts from a full questionnaire about you, so it's built for you alone.">كل باقة بتبدأ باستبيان شامل عنك، عشان الخطة تبقى معمولة ليك أنت بس.</p></div>
+    <div class="sec-head rv"><div class="k">COACHING PACKAGES</div><h2 data-en="Choose the package that fits you">اختار الباقة اللي تناسبك</h2><p data-en="Every plan starts from a full questionnaire about you, so it's built for you alone.">كل باقة بتبدأ باستبيان شامل عنك، عشان الخطة تبقى معمولة ليك أنت بس.</p><p><a href="#program" style="color:var(--gold2);font-weight:700" data-en="See examples of the program you'll get ←">شوف أمثلة من البرنامج اللي هيوصلك ←</a></p></div>
     <div class="period rv"><div class="sw">
       <button class="on" data-per="1" data-en="1 Month">شهر</button>
       <button data-per="3"><span data-en="3 Months">3 شهور</span><small data-en="Save more">وفّر أكتر</small></button>
@@ -636,7 +637,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 <!-- PROGRAM PREVIEW -->
 <section id="program">
   <div class="wrap">
-    <div class="sec-head rv"><div class="k">INSIDE THE PROGRAM</div><h2 data-en="What your program looks like">شكل البرنامج اللي هيوصلك</h2><p data-en="A complete, organized program: a training log that evolves every cycle, food swaps calculated by the gram and the calorie, and ready recipes for every meal.">برنامج كامل ومتقسم: جدول تمرين بيتطور كل سايكل، وبدائل أكل محسوبة بالجرام والسعرة، ووصفات جاهزة لكل وجبة.</p></div>
+    <div class="sec-head rv"><div class="k">INSIDE THE PROGRAM</div><h2 data-en="Examples from the program">أمثلة من البرنامج اللي هيوصلك</h2><p data-en="These are examples from real programs delivered to clients, not one fixed program. Every program is built from scratch for each client based on their package, goal and questionnaire, so the exercises, food and numbers differ from person to person.">دي أمثلة من برامج حقيقية بتوصل للمشتركين، مش برنامج واحد ثابت. كل برنامج بيتعمل من الصفر لكل عميل حسب باقته وهدفه والاستبيان بتاعه، فالتمارين والأكل والأرقام بتختلف من شخص للتاني.</p></div>
     <div class="pv rv">
       <div class="pv-nav">
         <div class="pv-grp"><h4>TRAINING</h4><div class="lst" id="pvTrain"></div></div>
@@ -648,8 +649,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
           <div><div class="cnt" id="pvCnt"></div><h3 id="pvTitle"></h3><p id="pvDesc"></p></div>
           <div class="pv-arrows"><button id="pvPrev" aria-label="previous">→</button><button id="pvNext" aria-label="next">←</button></div>
         </div>
-        <div class="pv-frame" id="pvFrame"><span class="zoom" data-en="🔍 Click to enlarge">🔍 اضغط للتكبير</span><img id="pvImg" alt=""><div id="pvHtml"></div></div>
-        <p class="pv-note" data-en="Pages from a real program. Numbers and portions are calculated for each client based on their needs.">صفحات من برنامج حقيقي. الأرقام والكميات بتتحسب لكل عميل حسب احتياجه.</p>
+        <div class="pv-frame" id="pvFrame"><span class="exb" data-en="EXAMPLE">مثال</span><span class="zoom" data-en="🔍 Click to enlarge">🔍 اضغط للتكبير</span><img id="pvImg" alt=""><div id="pvHtml"></div></div>
+        <p class="pv-note" data-en="This is only an example. Your program will be designed specifically for you, with different exercises, meals and numbers based on your package and needs.">ده مثال بس. برنامجك هيتصمم مخصوص ليك، بتمارين وأكلات وأرقام مختلفة حسب باقتك واحتياجك.</p>
       </div>
     </div>
   </div>
@@ -891,7 +892,7 @@ function wsHTML(day){
   ${ex.map(([n,s,r])=>`<div class="ws-ex"><div class="hd"><b>${n}</b><small>SET</small><small>KG</small><small>REPS</small><small>RIR</small></div><div class="bd"><div class="info">8–12 REPS / ${r} REST <span class="w">WATCH</span></div>${Array.from({length:s},(_,i)=>`<div class="n">${two(i+1)}</div><input inputmode="decimal"><input inputmode="numeric"><input inputmode="numeric">`).join('')}</div></div>`).join('')}
   <div class="ws-note"><small>${ar?'ملاحظات الحصة | سجّل وزن دمبل واحد، وآخر خانة للعدات المتبقية.':'Session notes | Log the weight of one dumbbell; the last box is reps in reserve.'}</small><input></div>
   <div class="ws-cyc">${[1,2,3,4,5,6,7].map(c=>`<button data-cyc="${c}" class="${c===wsCycle?'on':''}">CYCLE ${c}</button>`).join('')}</div>
-  <div class="ws-tip">${ar?'جرّب: اكتب أوزانك في الخانات، وغيّر اليوم أو السايكل. الأوزان والعدات بتتطور كل سايكل.':'Try it: type your weights in the boxes and switch the day or cycle. Weights and reps progress every cycle.'}</div></div>`;
+  <div class="ws-tip">${ar?'ده مثال لجدول تمرين. جرّب تكتب أوزانك وتغيّر اليوم أو السايكل. برنامجك هيكون مختلف ومصمم على هدفك.':'This is an example training log. Try typing your weights and switching the day or cycle. Your program will be different and built around your goal.'}</div></div>`;
 }
 
 // program viewer
