@@ -210,9 +210,14 @@ section{padding:110px 0;position:relative}
 .phone{width:min(360px,86vw);height:640px;margin:auto;border-radius:44px;padding:12px;background:linear-gradient(145deg,#1d2a47,#05070d);border:1px solid #2a3a60;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(212,175,55,.15);position:relative}
 .phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:90px;height:22px;border-radius:20px;background:#05070d;z-index:3}
 .screen{height:100%;border-radius:34px;overflow:hidden;background:#0b1322;position:relative}
-.scroller{padding:50px 14px 20px;animation:ckscroll 22s ease-in-out infinite alternate}
-.phone:hover .scroller{animation-play-state:paused}
-@keyframes ckscroll{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(var(--sh,-600px))}}
+.scroller{padding:50px 14px 20px}
+.scroller.run{animation:ckscroll 16s ease-in-out 1 forwards}
+@keyframes ckscroll{0%,5%{transform:translateY(0)}45%,55%{transform:translateY(var(--sh,-600px))}95%,100%{transform:translateY(0)}}
+.ck-play{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(5,9,20,.35);border:0;cursor:pointer;transition:opacity .35s,visibility .35s;font-family:inherit}
+.ck-play span{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold3),var(--gold2));color:#0a0d16;font-size:30px;padding-left:6px;box-shadow:0 0 0 10px rgba(212,175,55,.2),0 15px 40px rgba(0,0,0,.6);animation:pulse 1.8s infinite;direction:ltr}
+.ck-play small{background:rgba(5,9,20,.8);padding:5px 14px;border-radius:20px;color:#fff;font-weight:800;font-size:14px;text-shadow:0 2px 8px #000}
+.ck-play:hover span{transform:scale(1.08)}
+.ck-play.hide{opacity:0;visibility:hidden}
 .m-brand{color:#edc35b;font-size:11px;font-weight:700;letter-spacing:1px;direction:ltr;text-align:left}
 .m-hero{border-top:3px solid #dfb449;padding:12px 4px 10px}
 .m-hero h4{font-size:19px;color:#fff;margin:4px 0}
@@ -644,7 +649,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
     </div>
     <div class="ck rv">
       <div class="ck-info" id="ckInfo"></div>
-      <div class="phone"><div class="screen"><div class="scroller" id="ckScreen"></div></div></div>
+      <div class="phone"><div class="screen"><button class="ck-play" id="ckPlay" aria-label="play"><span>▶</span><small data-en="Watch the report">شغّل وشوف التقرير</small></button><div class="scroller" id="ckScreen"></div></div></div>
     </div>
   </div>
 </section>
@@ -861,6 +866,10 @@ document.querySelectorAll('.sub-btn').forEach(btn=>btn.onclick=()=>{
 document.getElementById('copyNum').onclick=()=>{copy('01100509491');say(lang==='ar'?'✅ الرقم اتنسخ':'✅ Number copied')};
 
 
+// phone mockup: play once (down, then back up), then stop and show the button again
+document.getElementById('ckPlay').addEventListener('click',()=>{const sc=document.getElementById('ckScreen'),pb=document.getElementById('ckPlay');
+  sc.classList.remove('run');void sc.offsetWidth;sc.classList.add('run');pb.classList.add('hide')});
+document.getElementById('ckScreen').addEventListener('animationend',e=>{if(e.animationName!=='ckscroll')return;const sc=e.currentTarget;sc.classList.remove('run');document.getElementById('ckPlay').classList.remove('hide')});
 // check-in previews
 const CK={
  daily:{pk:'PLATINUM VIP',
@@ -889,7 +898,7 @@ function renderCheck(){
   const acts=ar?['حفظ التقرير بالإجابات','نسخ الملخص لواتساب','طباعة / حفظ PDF','تفريغ الإجابات']:['Save report with answers','Copy summary for WhatsApp','Print / save PDF','Clear answers'];
   const sc=document.getElementById('ckScreen');
   sc.innerHTML=`<div class="m-hero"><div class="m-brand">DR. 3ASEM | ONLINE COACHING</div><h4>${L.t}</h4><p>${ar?'املأ الخانات، ثم احفظ التقرير بالإجابات وأرسله للدكتور عاصم.':'Fill in the fields, then save the report with your answers and send it to Dr. 3Asem.'}</p></div><div class="m-chips"><span>${ar?'اسم العميل':'Client name'} · ${c.pk}</span><span>${ar?'السعرات والماكروز بتاعتك':'Your calories & macros'}</span></div><div class="m-sheet"><h5>${L.t}</h5>${c.f[lang].slice(0,7).map(fld).join('')}</div><div class="m-acts">${acts.map((a,i)=>`<span class="${i>1?'s':''}">${a}</span>`).join('')}</div>`;
-  sc.style.animation='none';void sc.offsetWidth;sc.style.animation='';
+  sc.classList.remove('run');document.getElementById('ckPlay').classList.remove('hide');
   requestAnimationFrame(()=>sc.style.setProperty('--sh',Math.min(0,-(sc.scrollHeight-sc.parentElement.clientHeight))+'px'));
 }
 document.querySelectorAll('.ck-tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ck-tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');ckCur=b.dataset.ck;renderCheck()});
